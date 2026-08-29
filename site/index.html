@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ulum GTPS - Toko online file gaming dengan desain dark purple modern.">
+  <title>Ulum GTPS — Gaming Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="#home"><span>UG</span> Ulum GTPS</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Produk</a>
+      <a href="#how">Cara Beli</a><a href="#reviews">Rating</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions"><button class="account-btn" id="adminBtn">🔐 Admin</button><button class="account-btn" id="accountBtn">👤 <span id="accountLabel">Login</span></button><button class="cart-btn" id="cartBtn">🛒 <span id="cartCount">0</span></button></div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">ULTIMATE GAMING FILE STORE</p>
+        <h1>Level Up Your<br><span>GTPS Experience.</span></h1>
+        <p class="hero-text">Temukan file gaming pilihan di Ulum GTPS. Pembayaran mudah, proses cepat, dan akses download diberikan setelah pembayaran terverifikasi.</p>
+        <a class="primary-btn" href="#products">Lihat Produk <span>→</span></a>
+      </div>
+      <div class="hero-card">
+        <div class="glow"></div>
+        <div class="orb">UG</div>
+        <p>ULUM GTPS</p>
+        <small>GAMING STORE</small>
+      </div>
+    </section>
+
+    <section class="features">
+      <div><b>⚡</b><span><strong>Fast Access</strong><small>Akses file cepat</small></span></div>
+      <div><b>🔒</b><span><strong>Secure</strong><small>Proses pembayaran aman</small></span></div>
+      <div><b>🎮</b><span><strong>Gaming Ready</strong><small>File siap digunakan</small></span></div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-head">
+        <div><p class="eyebrow">OUR PRODUCTS</p><h2>Produk Pilihan</h2></div>
+        <span class="product-note">Harga dalam Rupiah</span>
+      </div>
+      <div class="products" id="productsGrid"></div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="section-head"><div><p class="eyebrow">SIMPLE PROCESS</p><h2>Cara Pembelian</h2></div></div>
+      <div class="steps">
+        <article><i>01</i><h3>Pilih Produk</h3><p>Pilih file yang ingin kamu beli dan masukkan ke keranjang.</p></article>
+        <article><i>02</i><h3>Lakukan Pembayaran</h3><p>Selesaikan pembayaran melalui metode pembayaran yang tersedia.</p></article>
+        <article><i>03</i><h3>Dapatkan Download</h3><p>Setelah pembayaran terverifikasi, akses download akan diberikan.</p></article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <p class="eyebrow">NEED HELP?</p>
+      <h2>Butuh bantuan?</h2>
+      <p>Hubungi admin Ulum GTPS jika kamu mengalami masalah dengan pesanan atau akses file.</p>
+      <a class="secondary-btn" href="mailto:admin@ulumgtps.example">Contact Admin</a>
+    </section>
+  <section class="section reviews" id="reviews">
+      <div class="section-head"><div><p class="eyebrow">COMMUNITY</p><h2>Rating & Komentar</h2></div><span class="product-note">1–5 bintang</span></div>
+      <div class="review-layout">
+        <div class="review-form-box">
+          <h3>Beri Rating</h3>
+          <div class="stars-input" id="starsInput" aria-label="Pilih rating">
+            <button type="button" data-star="1">★</button><button type="button" data-star="2">★</button><button type="button" data-star="3">★</button><button type="button" data-star="4">★</button><button type="button" data-star="5">★</button>
+          </div>
+          <textarea id="commentText" maxlength="500" placeholder="Tulis komentar publik..."></textarea>
+          <button class="primary-btn full" id="postReview">Kirim Rating & Komentar</button>
+          <p class="review-note">Komentar akan tampil di daftar komunitas. Versi ini menyimpan data di browser; publik lintas perangkat memerlukan backend/database.</p>
+        </div>
+        <div class="review-summary"><div class="big-rating" id="avgRating">0.0</div><div class="stars-display" id="avgStars">☆☆☆☆☆</div><p id="reviewCount">Belum ada ulasan</p></div>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+
+    </main>
+
+  <section class="admin-section" id="adminSection" hidden>
+    <div class="section-head"><div><p class="eyebrow">ADMIN PANEL</p><h2>Pengaturan Pembelian</h2></div><span class="product-note">Administrator</span></div>
+    <div class="admin-grid">
+      <div class="admin-card admin-product-manager">
+        <h3>Kelola Produk</h3><p>Tambah produk baru atau edit produk yang sudah ada. Data tersimpan di browser admin pada versi frontend ini.</p>
+        <form id="productForm" class="admin-product-form">
+          <input type="hidden" id="productEditId">
+          <label>Nama Produk<input id="productName" required placeholder="Nama produk"></label>
+          <label>Harga (Rp)<input id="productPrice" required type="number" min="0" placeholder="15000"></label>
+          <label>Icon<input id="productIcon" placeholder="🎮"></label>
+          <label>Tag<input id="productTag" placeholder="PREMIUM"></label>
+          <label class="full-field">Deskripsi<textarea id="productDesc" placeholder="Deskripsi produk"></textarea></label>
+          <label class="full-field">Link/File Download<input id="productDownload" placeholder="https://... atau nama-file.zip"></label>
+          <div class="admin-product-actions full-field"><button class="primary-btn" type="submit" id="productSubmit">＋ Tambah Produk</button><button class="secondary-btn" type="button" id="productCancel" hidden>Batal Edit</button></div>
+        </form>
+        <div id="adminProductList" class="admin-product-list"></div>
+        <p class="admin-note">Catatan: penyimpanan localStorage bukan sistem admin produksi. Untuk toko publik multi-perangkat, gunakan database + autentikasi server.</p>
+      </div>
+      <div class="admin-card">
+        <h3>QRIS</h3><p>Atur identitas pembayaran yang digunakan pada checkout.</p>
+        <label class="admin-label">Nama merchant<input id="merchantName" placeholder="Ulum GTPS"></label>
+        <label class="admin-label">QRIS Image URL<input id="qrisImageUrl" placeholder="https://.../qris.png"></label>
+        <button class="secondary-btn" id="saveQrisSettings">Simpan Pengaturan</button>
+        <p class="admin-note">URL QRIS hanya untuk tampilan. Verifikasi transaksi tetap wajib dilakukan oleh backend/webhook.</p>
+      </div>
+      <div class="admin-card admin-orders"><h3>Pesanan Masuk</h3><div id="adminOrders"></div></div>
+    </div>
+  </section>
+
+  <footer><span>© 2026 Ulum GTPS</span><span>Gaming Store • Dark Purple Edition</span></footer>
+
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header"><h3>Keranjang</h3><button id="closeCart">×</button></div>
+    <div id="cartItems" class="cart-items"><p class="empty">Keranjang masih kosong.</p></div>
+    <div class="cart-footer">
+      <div><span>Total</span><strong id="cartTotal">Rp0</strong></div>
+      <button class="primary-btn full" id="checkoutBtn">Lanjut Pembayaran</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="modal auth-modal" id="authModal"><div class="modal-box"><button class="modal-close" id="closeAuth">×</button><div id="authGuest"><p class="eyebrow">ULUM ACCOUNT</p><h2 id="authTitle">Login</h2><p class="auth-subtitle">Simpan akun di perangkat ini untuk melihat akun dan pesananmu dengan lebih mudah.</p><form id="authForm"><label>Nama<input id="authName" placeholder="Nama kamu"></label><label>Email<input required type="email" id="authEmail" placeholder="email@contoh.com"></label><label>Password<input required minlength="6" type="password" id="authPassword" placeholder="Minimal 6 karakter"></label><button class="primary-btn full" type="submit" id="authSubmit">Login</button></form><button class="auth-switch" id="authSwitch">Belum punya akun? Register</button><div class="demo-note">Akun demo disimpan di localStorage browser. Untuk login sungguhan multi-perangkat, gunakan backend/database.</div></div><div id="authUser" class="logged-user" hidden><div class="profile-avatar">UG</div><p class="eyebrow">ACCOUNT</p><h2 id="profileName">Ulum User</h2><p id="profileEmail"></p><button class="primary-btn full" id="logoutBtn">Logout</button></div></div></div>
+
+  <div class="modal admin-login-modal" id="adminLoginModal"><div class="modal-box"><button class="modal-close" id="closeAdminLogin">×</button><p class="eyebrow">ADMIN ACCESS</p><h2>Login Admin</h2><p class="auth-subtitle">Masuk ke panel untuk menambah dan mengedit produk.</p><form id="adminLoginForm"><label>Username<input id="adminUsername" required placeholder="Username admin"></label><label>Password<input id="adminPassword" required type="password" placeholder="Password admin"></label><button class="primary-btn full" type="submit">Masuk Admin</button></form><div class="demo-note">Versi ini adalah demo frontend. Kredensial admin di sisi browser tidak aman untuk produksi.</div></div></div>
+
+  <div class="modal" id="checkoutModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModal">×</button>
+      <p class="eyebrow">CHECKOUT</p>
+      <h2>Data Pembeli</h2>
+      <form id="checkoutForm">
+        <label>Nama<input required id="buyerName" placeholder="Nama kamu"></label>
+        <label>Email<input required type="email" id="buyerEmail" placeholder="email@contoh.com"></label>
+        <label class="payment-label">Metode Pembayaran
+          <select id="paymentMethod">
+            <option value="QRIS">QRIS</option>
+          </select>
+        </label>
+        <div class="checkout-total"><span>Total Pembayaran</span><strong id="modalTotal">Rp0</strong></div>
+        <button class="primary-btn full" type="submit">Buat Pesanan & Bayar QRIS</button>
+      </form>
+      <div class="demo-note">Pembayaran otomatis memerlukan payment gateway/backend. Jangan menganggap status frontend sebagai bukti pembayaran.</div>
+    </div>
+  </div>
+
+  <div class="modal" id="qrisModal">
+    <div class="modal-box qris-box">
+      <button class="modal-close" id="closeQris">×</button>
+      <p class="eyebrow">QRIS PAYMENT</p>
+      <h2>Scan QRIS</h2>
+      <img src="qris-ulum-store.jpg" alt="QRIS Ulum Store Rp15.000" class="qris-image"><p class="qris-info">Scan QRIS di atas menggunakan e-wallet atau mobile banking yang mendukung QRIS.</p><div class="qris-warning"><strong>Nominal QRIS:</strong> Rp15.000. Pastikan total pesanan sesuai nominal QRIS.</div>
+      <div class="order-info"><span>Order ID</span><b id="qrisOrderId">-</b></div>
+      <div class="order-info"><span>Total</span><b id="qrisAmount">Rp0</b></div>
+      <p class="demo-note">Ini adalah tampilan demo. Status “berhasil” harus berasal dari webhook payment gateway yang sudah diverifikasi server.</p>
+      <button class="primary-btn full" id="qrisDone">Saya Sudah Membayar</button>
+    </div>
+  </div>
+
+  <div class="success-modal" id="successModal">
+    <div class="modal-box success-box">
+      <div class="success-icon">✓</div>
+      <p class="eyebrow">ORDER CREATED</p>
+      <h2>Pesanan berhasil dibuat</h2>
+      <p id="successText">Silakan selesaikan pembayaran. Setelah pembayaran terverifikasi, tombol download dapat diberikan oleh backend.</p>
+      <div id="downloadArea" style="display:none;margin-top:14px">
+        <a class="primary-btn full" id="downloadBtn" href="#" download>⬇️ Download Auto Growch(GTFY)</a>
+      </div>
+      <button class="primary-btn" id="doneBtn">Selesai</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
